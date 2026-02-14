@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebek 💜 Forever</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:#140f2d;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* PHONE FRAME */
+.phone{
+  width:360px;
+  height:720px;
+  background:#1e1b4b;
+  border-radius:40px;
+  overflow:hidden;
+  box-shadow:0 0 50px rgba(168,85,247,0.6);
+  position:relative;
+  color:white;
+  transition:0.3s;
+}
+
+.light{
+  background:#ede9fe !important;
+  color:#2e1065 !important;
+}
+
+/* SPLASH */
+.splash{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg,#6d28d9,#a855f7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:5;
+  animation:fadeOut 2s forwards 2s;
+}
+
+@keyframes fadeOut{
+  to{opacity:0;visibility:hidden;}
+}
+
+.faceid{
+  width:80px;
+  height:80px;
+  border:3px solid white;
+  border-radius:20px;
+  margin-top:20px;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 10px white;}
+  50%{box-shadow:0 0 30px #fff;}
+  100%{box-shadow:0 0 10px white;}
+}
+
+/* SCREENS */
+.screen{
+  padding:20px;
+  height:calc(100% - 70px);
+  overflow:auto;
+  display:none;
+}
+
+.active{display:block;}
+
+.card{
+  background:rgba(255,255,255,0.1);
+  padding:15px;
+  border-radius:20px;
+  margin-bottom:15px;
+  backdrop-filter:blur(10px);
+}
+
+.button{
+  background:#a855f7;
+  border:none;
+  padding:10px;
+  border-radius:20px;
+  color:white;
+  width:100%;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+/* NAV */
+.nav{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:70px;
+  background:#2e1065;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  font-size:14px;
+}
+
+/* TEDDY */
+.teddy{
+  font-size:50px;
+  display:none;
+  position:relative;
+  height:80px;
+}
+
+#bear1,#bear2{
+  position:absolute;
+  transition:2s;
+}
+
+#bear1{left:20%;}
+#bear2{right:20%;}
+.hug #bear1{left:40%;}
+.hug #bear2{right:40%;}
+
+/* SPARKLE */
+.sparkle{
+  position:absolute;
+  animation:sparkle 1s forwards;
+}
+
+@keyframes sparkle{
+  from{opacity:1;transform:scale(0);}
+  to{opacity:0;transform:scale(2);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<div class="splash">
+  <h2>Rebek Lalremmawii 💜</h2>
+  <div>Forever Valentine App</div>
+  <div class="faceid"></div>
+  <div style="margin-top:10px;">Face ID Verified</div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="screen active">
+
+  <div class="card">
+    <h3>Relationship Counter 💜</h3>
+    <div id="counter"></div>
+  </div>
+
+  <div class="card">
+    <h3>Valentine's Quotes 💌</h3>
+    <div id="quoteBox" style="min-height:60px;font-style:italic;"></div>
+    <button class="button" onclick="nextQuote()">Next Quote 💜</button>
+  </div>
+
+  <button class="button" onclick="openHeart()">Open My Heart 💌</button>
+
+  <div id="loveMessage" style="display:none;margin-top:10px;">
+    I will choose you in every lifetime 💜♾️
+  </div>
+
+  <div class="teddy" id="teddyBox">
+    <div id="bear1">🧸</div>
+    <div id="bear2">🧸</div>
+  </div>
+
+</div>
+
+<!-- STORY -->
+<div id="story" class="screen">
+  <div class="card">
+    <h3>Our Story 📖</h3>
+    We met on August 24, 2025 💜<br><br>
+    And from that day, my world became brighter, softer, and beautifully purple.
+  </div>
+</div>
+
+<!-- FUTURE -->
+<div id="future" class="screen">
+  <div class="card">
+    <h3>Future Wife Mode 💍</h3>
+    <label>
+      <input type="checkbox" onclick="wifeMode(this)">
+      Activate Forever Mode
+    </label>
+    <div id="futureText" style="margin-top:10px;"></div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="screen">
+  <div class="card">
+    <h3>Settings ⚙️</h3>
+    <button class="button" onclick="toggleTheme()">Toggle Light / Dark</button>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <div onclick="showScreen('home')">🏠 Home</div>
+  <div onclick="showScreen('story')">📖 Story</div>
+  <div onclick="showScreen('future')">💍 Future</div>
+  <div onclick="showScreen('settings')">⚙️</div>
+</div>
+
+</div>
+
+<script>
+
+/* Navigation */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* Counter */
+var startDate=new Date("August 24, 2025 00:00:00").getTime();
+setInterval(function(){
+  var now=new Date().getTime();
+  var diff=now-startDate;
+  var days=Math.floor(diff/(1000*60*60*24));
+  document.getElementById("counter").innerHTML=days+" Days Together 💜";
+},1000);
+
+/* Valentine Quotes */
+var quotes=[
+"You are my today and all of my tomorrows. 💜",
+"Every love story is beautiful, but ours is my favorite. 💞",
+"In every universe, I would still find you. ♾️",
+"From August 24, 2025… my forever began. ✨",
+"You are the reason my world feels softer. 💕",
+"With you, even ordinary days feel magical. 🌙",
+"If I had to choose again, I’d still choose you. 💍",
+"My heart feels safest with you. 💜"
+];
+
+var quoteIndex=0;
+
+function nextQuote(){
+  document.getElementById("quoteBox").innerHTML=quotes[quoteIndex];
+  quoteIndex++;
+  if(quoteIndex>=quotes.length){quoteIndex=0;}
+}
+
+nextQuote();
+
+/* Open Heart */
+function openHeart(){
+  document.getElementById("loveMessage").style.display="block";
+  document.getElementById("teddyBox").style.display="block";
+
+  setTimeout(()=>{
+    document.getElementById("teddyBox").classList.add("hug");
+    sparkle();
+  },200);
+}
+
+/* Sparkle */
+function sparkle(){
+  for(let i=0;i<15;i++){
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.innerHTML="✨";
+    s.style.left=Math.random()*300+"px";
+    s.style.top=Math.random()*500+"px";
+    document.querySelector(".phone").appendChild(s);
+    setTimeout(()=>s.remove(),1000);
+  }
+}
+
+/* Wife Mode */
+function wifeMode(el){
+  if(el.checked){
+    document.getElementById("futureText").innerHTML="Forever Locked 💜♾️";
+  }else{
+    document.getElementById("futureText").innerHTML="";
+  }
+}
+
+/* Theme */
+function toggleTheme(){
+  document.querySelector(".phone").classList.toggle("light");
+}
+
+</script>
+
+</body>
+</html>
